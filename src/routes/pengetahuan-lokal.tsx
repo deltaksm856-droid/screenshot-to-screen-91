@@ -15,11 +15,11 @@ export const Route = createFileRoute("/pengetahuan-lokal")({
   component: Page,
 });
 
-const TYPES: KnowledgeSource["type"][] = ["Wawancara petani", "Produsen", "Penggilingan", "Narasumber lain", "Literatur"];
+const TYPES = ["Wawancara petani", "Produsen", "Penggilingan", "Narasumber lain", "Literatur"] as const;
 
 function Page() {
   const s = useStore();
-  const [src, setSrc] = useState({ type: TYPES[0], name: "", date: "", summary: "" });
+  const [src, setSrc] = useState<{ type: KnowledgeSource["type"]; name: string; date: string; summary: string }>({ type: TYPES[0], name: "", date: "", summary: "" });
   const [err, setErr] = useState("");
   if (!s) return <Loading />;
 

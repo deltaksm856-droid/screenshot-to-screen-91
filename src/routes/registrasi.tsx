@@ -35,7 +35,7 @@ function Registrasi() {
   const [f, setF] = useState({ id: "", productName: "", variety: "", producer: "", origin: "", harvestDate: "", registrationDate: today });
   const [photo, setPhoto] = useState<string | null>(null);
   const [doc, setDoc] = useState<string | null>(null);
-  const [err, setErr] = useState<Record<string, string>>({});
+  const [err, setErr] = useState<Partial<Record<string, string>>>({});
   const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement>) => setF({ ...f, [k]: e.target.value });
 
   const onPhoto = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -50,7 +50,7 @@ function Registrasi() {
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     const r = schema.safeParse(f);
-    const errs: Record<string, string> = {};
+    const errs: Partial<Record<string, string>> = {};
     if (!r.success) r.error.issues.forEach((i) => (errs[String(i.path[0])] = i.message));
     if (s?.batches.some((b) => b.id.toLowerCase() === f.id.trim().toLowerCase())) errs.id = "ID batch sudah terdaftar";
     if (!photo) errs.photo = "Foto beras wajib diunggah";
