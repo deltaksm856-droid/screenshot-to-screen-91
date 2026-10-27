@@ -3,7 +3,7 @@ import { SimBadge } from "./ui-kit";
 
 const LABEL = { registrasi: "Registrasi", pemeriksaan: "Pemeriksaan", pengesahan: "Pengesahan", blockchain: "Pencatatan blockchain" };
 
-export function Timeline({ batch }: { batch: Batch }) {
+export function Timeline({ batch, publicView = false }: { batch: Batch; publicView?: boolean }) {
   const ev = [...batch.events].sort((a, b) => a.at.localeCompare(b.at));
   return (
     <ol className="relative space-y-4 border-l-2 border-secondary pl-5">
@@ -17,7 +17,7 @@ export function Timeline({ batch }: { batch: Batch }) {
             </span>
             {(batch.simulated || e.type === "blockchain") && <SimBadge />}
           </div>
-          <div className="text-xs text-muted-foreground">{fmtDate(e.at)} · {e.by}</div>
+          <div className="text-xs text-muted-foreground">{fmtDate(e.at)}{publicView && e.type === "registrasi" ? "" : ` · ${e.by}`}</div>
           <p className="text-sm">{e.note}</p>
         </li>
       ))}

@@ -58,7 +58,7 @@ function Page() {
           <Btn variant="outline" onClick={download}>Unduh QR (SVG)</Btn>
         </Card>
       </div>
-      <Card><h2 className="mb-4 text-xl font-semibold">Riwayat</h2><Timeline batch={b} /></Card>
+      <Card><h2 className="mb-4 text-xl font-semibold">Riwayat</h2><Timeline batch={b} publicView /></Card>
     </div>
   );
 }
