@@ -10,33 +10,64 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as PemeriksaanAiRouteImport } from './routes/pemeriksaan-ai'
+import { Route as PengetahuanLokalRouteImport } from './routes/pengetahuan-lokal'
+import { Route as RegistrasiRouteImport } from './routes/registrasi'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PemeriksaanAiRoute = PemeriksaanAiRouteImport.update({
+  id: '/pemeriksaan-ai',
+  path: '/pemeriksaan-ai',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PengetahuanLokalRoute = PengetahuanLokalRouteImport.update({
+  id: '/pengetahuan-lokal',
+  path: '/pengetahuan-lokal',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RegistrasiRoute = RegistrasiRouteImport.update({
+  id: '/registrasi',
+  path: '/registrasi',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/pemeriksaan-ai': typeof PemeriksaanAiRoute
+  '/pengetahuan-lokal': typeof PengetahuanLokalRoute
+  '/registrasi': typeof RegistrasiRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/pemeriksaan-ai': typeof PemeriksaanAiRoute
+  '/pengetahuan-lokal': typeof PengetahuanLokalRoute
+  '/registrasi': typeof RegistrasiRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/pemeriksaan-ai': typeof PemeriksaanAiRoute
+  '/pengetahuan-lokal': typeof PengetahuanLokalRoute
+  '/registrasi': typeof RegistrasiRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/pemeriksaan-ai' | '/pengetahuan-lokal' | '/registrasi'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/pemeriksaan-ai' | '/pengetahuan-lokal' | '/registrasi'
+  id:
+    '__root__' | '/' | '/pemeriksaan-ai' | '/pengetahuan-lokal' | '/registrasi'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  PemeriksaanAiRoute: typeof PemeriksaanAiRoute
+  PengetahuanLokalRoute: typeof PengetahuanLokalRoute
+  RegistrasiRoute: typeof RegistrasiRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +79,35 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/pemeriksaan-ai': {
+      id: '/pemeriksaan-ai'
+      path: '/pemeriksaan-ai'
+      fullPath: '/pemeriksaan-ai'
+      preLoaderRoute: typeof PemeriksaanAiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pengetahuan-lokal': {
+      id: '/pengetahuan-lokal'
+      path: '/pengetahuan-lokal'
+      fullPath: '/pengetahuan-lokal'
+      preLoaderRoute: typeof PengetahuanLokalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/registrasi': {
+      id: '/registrasi'
+      path: '/registrasi'
+      fullPath: '/registrasi'
+      preLoaderRoute: typeof RegistrasiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  PemeriksaanAiRoute: PemeriksaanAiRoute,
+  PengetahuanLokalRoute: PengetahuanLokalRoute,
+  RegistrasiRoute: RegistrasiRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
