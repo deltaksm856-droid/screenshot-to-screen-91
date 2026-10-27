@@ -10,13 +10,22 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as BlockchainRouteImport } from './routes/blockchain'
 import { Route as PemeriksaanAiRouteImport } from './routes/pemeriksaan-ai'
 import { Route as PengetahuanLokalRouteImport } from './routes/pengetahuan-lokal'
 import { Route as RegistrasiRouteImport } from './routes/registrasi'
+import { Route as RiwayatRouteImport } from './routes/riwayat'
+import { Route as VerifikasiRouteImport } from './routes/verifikasi'
+import { Route as ProdukBatchIdRouteImport } from './routes/produk.$batchId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlockchainRoute = BlockchainRouteImport.update({
+  id: '/blockchain',
+  path: '/blockchain',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PemeriksaanAiRoute = PemeriksaanAiRouteImport.update({
@@ -34,40 +43,95 @@ const RegistrasiRoute = RegistrasiRouteImport.update({
   path: '/registrasi',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RiwayatRoute = RiwayatRouteImport.update({
+  id: '/riwayat',
+  path: '/riwayat',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VerifikasiRoute = VerifikasiRouteImport.update({
+  id: '/verifikasi',
+  path: '/verifikasi',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProdukBatchIdRoute = ProdukBatchIdRouteImport.update({
+  id: '/produk/$batchId',
+  path: '/produk/$batchId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/blockchain': typeof BlockchainRoute
   '/pemeriksaan-ai': typeof PemeriksaanAiRoute
   '/pengetahuan-lokal': typeof PengetahuanLokalRoute
   '/registrasi': typeof RegistrasiRoute
+  '/riwayat': typeof RiwayatRoute
+  '/verifikasi': typeof VerifikasiRoute
+  '/produk/$batchId': typeof ProdukBatchIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/blockchain': typeof BlockchainRoute
   '/pemeriksaan-ai': typeof PemeriksaanAiRoute
   '/pengetahuan-lokal': typeof PengetahuanLokalRoute
   '/registrasi': typeof RegistrasiRoute
+  '/riwayat': typeof RiwayatRoute
+  '/verifikasi': typeof VerifikasiRoute
+  '/produk/$batchId': typeof ProdukBatchIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/blockchain': typeof BlockchainRoute
   '/pemeriksaan-ai': typeof PemeriksaanAiRoute
   '/pengetahuan-lokal': typeof PengetahuanLokalRoute
   '/registrasi': typeof RegistrasiRoute
+  '/riwayat': typeof RiwayatRoute
+  '/verifikasi': typeof VerifikasiRoute
+  '/produk/$batchId': typeof ProdukBatchIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/pemeriksaan-ai' | '/pengetahuan-lokal' | '/registrasi'
+  fullPaths:
+    | '/'
+    | '/blockchain'
+    | '/pemeriksaan-ai'
+    | '/pengetahuan-lokal'
+    | '/registrasi'
+    | '/riwayat'
+    | '/verifikasi'
+    | '/produk/$batchId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/pemeriksaan-ai' | '/pengetahuan-lokal' | '/registrasi'
+  to:
+    | '/'
+    | '/blockchain'
+    | '/pemeriksaan-ai'
+    | '/pengetahuan-lokal'
+    | '/registrasi'
+    | '/riwayat'
+    | '/verifikasi'
+    | '/produk/$batchId'
   id:
-    '__root__' | '/' | '/pemeriksaan-ai' | '/pengetahuan-lokal' | '/registrasi'
+    | '__root__'
+    | '/'
+    | '/blockchain'
+    | '/pemeriksaan-ai'
+    | '/pengetahuan-lokal'
+    | '/registrasi'
+    | '/riwayat'
+    | '/verifikasi'
+    | '/produk/$batchId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  BlockchainRoute: typeof BlockchainRoute
   PemeriksaanAiRoute: typeof PemeriksaanAiRoute
   PengetahuanLokalRoute: typeof PengetahuanLokalRoute
   RegistrasiRoute: typeof RegistrasiRoute
+  RiwayatRoute: typeof RiwayatRoute
+  VerifikasiRoute: typeof VerifikasiRoute
+  ProdukBatchIdRoute: typeof ProdukBatchIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -77,6 +141,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blockchain': {
+      id: '/blockchain'
+      path: '/blockchain'
+      fullPath: '/blockchain'
+      preLoaderRoute: typeof BlockchainRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/pemeriksaan-ai': {
@@ -100,14 +171,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RegistrasiRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/riwayat': {
+      id: '/riwayat'
+      path: '/riwayat'
+      fullPath: '/riwayat'
+      preLoaderRoute: typeof RiwayatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/verifikasi': {
+      id: '/verifikasi'
+      path: '/verifikasi'
+      fullPath: '/verifikasi'
+      preLoaderRoute: typeof VerifikasiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/produk/$batchId': {
+      id: '/produk/$batchId'
+      path: '/produk/$batchId'
+      fullPath: '/produk/$batchId'
+      preLoaderRoute: typeof ProdukBatchIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  BlockchainRoute: BlockchainRoute,
   PemeriksaanAiRoute: PemeriksaanAiRoute,
   PengetahuanLokalRoute: PengetahuanLokalRoute,
   RegistrasiRoute: RegistrasiRoute,
+  RiwayatRoute: RiwayatRoute,
+  VerifikasiRoute: VerifikasiRoute,
+  ProdukBatchIdRoute: ProdukBatchIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
