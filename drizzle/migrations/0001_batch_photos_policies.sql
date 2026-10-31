@@ -1,0 +1,2 @@
+create policy "Signed-in read batch photos" on storage.objects for select to authenticated using (bucket_id = 'batch-photos');
+create policy "Signed-in upload batch photos" on storage.objects for insert to authenticated with check (bucket_id = 'batch-photos' and (storage.foldername(name))[1] = auth.uid()::text);
