@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Card, Loading, Notice, PageHeader, StatusBadge } from "@/components/ui-kit";
+import { Card, Notice, PageHeader, QueryState, StatusBadge } from "@/components/ui-kit";
 import { Timeline } from "@/components/Timeline";
-import { useStore } from "@/lib/store";
+import { useBatches } from "@/lib/data";
 
 export const Route = createFileRoute("/riwayat")({
   head: () => ({
@@ -16,20 +16,23 @@ export const Route = createFileRoute("/riwayat")({
 });
 
 function Page() {
-  const s = useStore();
-  if (!s) return <Loading />;
+  const q = useBatches();
   return (
     <div className="space-y-6">
       <PageHeader title="Riwayat Verifikasi" />
-      <Notice>“Tersimpan di aplikasi” berarti tercatat di browser ini. Belum ada transaksi blockchain yang terkonfirmasi di jaringan nyata.</Notice>
-      <div className="grid gap-6 lg:grid-cols-2">
-        {s.batches.map((b) => (
-          <Card key={b.id}>
-            <div className="mb-4 flex flex-wrap items-center justify-between gap-2"><h2 className="text-lg font-semibold">{b.id}</h2><StatusBadge status={b.status} /></div>
-            <Timeline batch={b} />
-          </Card>
-        ))}
-      </div>
+      <Notice>“Tersimpan di database aplikasi” berarti tercatat di database VeriBeras. Belum ada transaksi blockchain yang terkonfirmasi di jaringan nyata.</Notice>
+      <QueryState q={q}>
+        {(list) => (
+          <div className="grid gap-6 lg:grid-cols-2">
+            {list.map((b) => (
+              <Card key={b.uuid}>
+                <div className="mb-4 flex flex-wrap items-center justify-between gap-2"><h2 className="text-lg font-semibold">{b.id}</h2><StatusBadge status={b.status} /></div>
+                <Timeline events={b.events} />
+              </Card>
+            ))}
+          </div>
+        )}
+      </QueryState>
     </div>
   );
 }

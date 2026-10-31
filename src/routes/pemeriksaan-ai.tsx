@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { Btn, Card, Field, Loading, Notice, PageHeader } from "@/components/ui-kit";
-import { useStore } from "@/lib/store";
+import { Btn, Card, Field, Notice, PageHeader } from "@/components/ui-kit";
+import { useBatches, usePhotoUrl } from "@/lib/data";
 import { AI_AVAILABLE, analyzeRiceImage, type AiImageAnalysis } from "@/lib/integrations";
 
 export const Route = createFileRoute("/pemeriksaan-ai")({
@@ -17,29 +17,27 @@ export const Route = createFileRoute("/pemeriksaan-ai")({
 });
 
 function Page() {
-  const s = useStore();
+  const q = useBatches();
   const [batchId, setBatchId] = useState("");
   const [upload, setUpload] = useState<string | null>(null);
   const [err, setErr] = useState("");
   const [result, setResult] = useState<AiImageAnalysis | null | "unavailable">(null);
-  if (!s) return <Loading />;
-  const batch = s.batches.find((b) => b.id === batchId);
-  const photo = upload ?? batch?.photo ?? null;
+  const batch = q.data?.find((b) => b.uuid === batchId);
+  const batchPhoto = usePhotoUrl(batch?.photoPath ?? null);
+  const photo = upload ?? batchPhoto;
 
   const onFile = (e: React.ChangeEvent<HTMLInputElement>) => {
     const f = e.target.files?.[0];
     if (!f) return;
     if (!f.type.startsWith("image/")) return setErr("File harus berupa gambar");
     setErr("");
-    const r = new FileReader();
-    r.onload = () => { setUpload(r.result as string); setResult(null); };
-    r.readAsDataURL(f);
+    setUpload(URL.createObjectURL(f));
+    setResult(null);
   };
 
   const run = async () => {
     if (!photo) return setErr("Pilih atau unggah foto terlebih dahulu");
-    const r = await analyzeRiceImage(photo);
-    setResult(r ?? "unavailable");
+    setResult((await analyzeRiceImage(photo)) ?? "unavailable");
   };
 
   return (
@@ -51,7 +49,7 @@ function Page() {
           <Field label="Batch (opsional)">
             <select className="field" value={batchId} onChange={(e) => { setBatchId(e.target.value); setUpload(null); setResult(null); }}>
               <option value="">— Pilih batch —</option>
-              {s.batches.map((b) => <option key={b.id} value={b.id}>{b.id} · {b.productName}</option>)}
+              {(q.data ?? []).map((b) => <option key={b.uuid} value={b.uuid}>{b.id} · {b.productName}</option>)}
             </select>
           </Field>
           <Field label="Unggah foto beras" error={err}><input type="file" accept="image/*" className="field" onChange={onFile} /></Field>
