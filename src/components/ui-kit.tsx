@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import type { BatchStatus, IndicatorResult } from "@/lib/store";
 import { STATUS_LABEL, RESULT_LABEL } from "@/lib/store";
+import { errMsg } from "@/lib/data";
 
 export function SimBadge() {
   return <span className="inline-flex items-center rounded-full bg-sim px-2 py-0.5 text-[10px] font-bold tracking-wider text-sim-foreground">SIMULASI</span>;
@@ -24,7 +25,7 @@ export function Card({ children, className = "" }: { children: ReactNode; classN
 
 export function Notice({ children, tone = "info" }: { children: ReactNode; tone?: "info" | "warn" }) {
   return (
-    <div className={`rounded-lg border p-3 text-sm ${tone === "warn" ? "border-warning bg-sim/40 text-warning-foreground" : "border-secondary bg-secondary text-secondary-foreground"}`}>
+    <div role={tone === "warn" ? "alert" : undefined} className={`rounded-lg border p-3 text-sm ${tone === "warn" ? "border-warning bg-sim/40 text-warning-foreground" : "border-secondary bg-secondary text-secondary-foreground"}`}>
       {children}
     </div>
   );
@@ -67,4 +68,12 @@ export function Field({ label, error, children }: { label: string; error?: strin
 
 export function Loading() {
   return <p className="text-sm text-muted-foreground">Memuat data…</p>;
+}
+
+/** Shows loading / load-error state for a query, or renders children with data. */
+export function QueryState<T>({ q, children }: { q: { data: T | undefined; error: unknown; isLoading: boolean; refetch: () => unknown }; children: (d: T) => ReactNode }) {
+  if (q.isLoading) return <Loading />;
+  if (q.error || q.data === undefined)
+    return <Notice tone="warn">Gagal memuat data dari database: {errMsg(q.error)} <button className="ml-2 underline" onClick={() => q.refetch()}>Coba lagi</button></Notice>;
+  return <>{children(q.data)}</>;
 }
