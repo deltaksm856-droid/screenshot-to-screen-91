@@ -62,7 +62,7 @@ export const useKnowledge = () => useQuery(knowledgeQuery);
 export const useSources = () => useQuery(sourcesQuery);
 
 /** Any write invalidates every view so dashboard, detail, and history stay consistent. */
-export function useSave<TVars>(fn: (v: TVars) => Promise<unknown>) {
+export function useSave<TVars, TData>(fn: (v: TVars) => Promise<TData>) {
   const qc = useQueryClient();
   return useMutation({ mutationFn: fn, onSettled: () => qc.invalidateQueries() });
 }
@@ -99,7 +99,7 @@ export async function createBatch(b: NewBatch) {
 }
 
 export async function updateKnowledge(v: { id: string; field: "description" | "method" | "reference" | "source"; value: string }) {
-  const { error } = await supabase.from("local_knowledge").update({ [v.field]: v.value.slice(0, 2000), updated_at: new Date().toISOString() }).eq("id", v.id);
+  const { error } = await supabase.from("local_knowledge").update({ [v.field]: v.value.slice(0, 2000), updated_at: new Date().toISOString() } as { description: string }).eq("id", v.id);
   if (error) throw error;
 }
 
