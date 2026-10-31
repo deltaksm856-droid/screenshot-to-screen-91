@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthRouteImport } from './routes/auth'
 import { Route as BlockchainRouteImport } from './routes/blockchain'
 import { Route as PemeriksaanAiRouteImport } from './routes/pemeriksaan-ai'
 import { Route as PengetahuanLokalRouteImport } from './routes/pengetahuan-lokal'
@@ -21,6 +22,11 @@ import { Route as ProdukBatchIdRouteImport } from './routes/produk.$batchId'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BlockchainRoute = BlockchainRouteImport.update({
@@ -61,6 +67,7 @@ const ProdukBatchIdRoute = ProdukBatchIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
   '/blockchain': typeof BlockchainRoute
   '/pemeriksaan-ai': typeof PemeriksaanAiRoute
   '/pengetahuan-lokal': typeof PengetahuanLokalRoute
@@ -71,6 +78,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
   '/blockchain': typeof BlockchainRoute
   '/pemeriksaan-ai': typeof PemeriksaanAiRoute
   '/pengetahuan-lokal': typeof PengetahuanLokalRoute
@@ -82,6 +90,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
   '/blockchain': typeof BlockchainRoute
   '/pemeriksaan-ai': typeof PemeriksaanAiRoute
   '/pengetahuan-lokal': typeof PengetahuanLokalRoute
@@ -94,6 +103,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/auth'
     | '/blockchain'
     | '/pemeriksaan-ai'
     | '/pengetahuan-lokal'
@@ -104,6 +114,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/auth'
     | '/blockchain'
     | '/pemeriksaan-ai'
     | '/pengetahuan-lokal'
@@ -114,6 +125,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/auth'
     | '/blockchain'
     | '/pemeriksaan-ai'
     | '/pengetahuan-lokal'
@@ -125,6 +137,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthRoute: typeof AuthRoute
   BlockchainRoute: typeof BlockchainRoute
   PemeriksaanAiRoute: typeof PemeriksaanAiRoute
   PengetahuanLokalRoute: typeof PengetahuanLokalRoute
@@ -141,6 +154,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blockchain': {
@@ -197,6 +217,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthRoute: AuthRoute,
   BlockchainRoute: BlockchainRoute,
   PemeriksaanAiRoute: PemeriksaanAiRoute,
   PengetahuanLokalRoute: PengetahuanLokalRoute,
