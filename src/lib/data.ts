@@ -99,7 +99,13 @@ export async function createBatch(b: NewBatch) {
 }
 
 export async function updateKnowledge(v: { id: string; field: "description" | "method" | "reference" | "source"; value: string }) {
-  const { error } = await supabase.from("local_knowledge").update({ [v.field]: v.value.slice(0, 2000), updated_at: new Date().toISOString() } as { description: string }).eq("id", v.id);
+  const value = v.value.slice(0, 2000);
+  const updated_at = new Date().toISOString();
+  const update = v.field === "description" ? { description: value, updated_at }
+    : v.field === "method" ? { method: value, updated_at }
+    : v.field === "reference" ? { reference: value, updated_at }
+    : { source: value, updated_at };
+  const { error } = await supabase.from("local_knowledge").update(update).eq("id", v.id);
   if (error) throw error;
 }
 
