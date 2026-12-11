@@ -1,0 +1,50 @@
+[
+  {
+    "id": "BR-01",
+    "judul": "Aroma beras",
+    "jenis": "diamati langsung",
+    "isi": "Beras yang bagus beraroma khas beras, tidak apek, tidak berbau asam, dan tidak berbau menyengat.",
+    "sumber": "Narasumber A, pedagang beras",
+    "kata_kunci": ["aroma", "bau", "baunya", "apek", "asam", "menyengat"]
+  },
+  {
+    "id": "BR-02",
+    "judul": "Bentuk butiran",
+    "jenis": "diamati langsung",
+    "isi": "Butiran beras yang bagus utuh, tidak terlalu banyak yang patah atau hancur, dan ukurannya relatif seragam.",
+    "sumber": "Narasumber A, pedagang beras",
+    "kata_kunci": ["butiran", "bentuk", "patah", "hancur", "utuh", "seragam"]
+  },
+  {
+    "id": "BR-03",
+    "judul": "Warna beras",
+    "jenis": "diamati langsung",
+    "isi": "Warna beras yang baik putih alami dan bersih, tidak terlalu kusam, serta tidak banyak kotoran atau bercak hitam.",
+    "sumber": "Narasumber A, pedagang beras",
+    "kata_kunci": ["warna", "putih", "kusam", "kotoran", "bercak", "hitam"]
+  },
+  {
+    "id": "BR-04",
+    "judul": "Kadar air",
+    "jenis": "butuh alat ukur",
+    "isi": "Kadar air beras konsumsi umumnya sekitar 14 persen. Jika terlalu tinggi, beras lebih mudah berjamur dan rusak saat penyimpanan.",
+    "sumber": "Narasumber A, pedagang beras",
+    "kata_kunci": ["kadar air", "air", "lembap", "jamur", "simpan"]
+  },
+  {
+    "id": "BR-05",
+    "judul": "Dokumen asal-usul",
+    "jenis": "dokumen atau uji lab",
+    "isi": "Pedagang memperhatikan asal beras, nama pemasok, tempat penggilingan, dan nota pembelian agar asal beras dapat diketahui.",
+    "sumber": "Narasumber A, pedagang beras",
+    "kata_kunci": ["asal", "pemasok", "penggilingan", "nota", "pembelian", "dokumen", "blockchain", "hash"]
+  },
+  {
+    "id": "BR-06",
+    "judul": "Aturan sengketa",
+    "jenis": "aturan komunitas",
+    "isi": "Jika pembeli dan penjual berbeda pendapat, sampel diperiksa kembali (aroma, warna, bentuk butiran, kadar air). Jika masih berbeda, dapat meminta pemeriksaan dari pihak yang lebih berwenang.",
+    "sumber": "Narasumber A, pedagang beras",
+    "kata_kunci": ["sengketa", "beda", "pendapat", "keputusan", "sampel", "berwenang", "palsu", "asli"]
+  }
+]

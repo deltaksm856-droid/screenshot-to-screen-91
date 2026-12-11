@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Card, Notice, PageHeader, QueryState, SimBadge, StatusBadge, Btn } from "@/components/ui-kit";
+import { TanyaAI } from "@/components/TanyaAI";
 import { errMsg, importLegacy, readLegacy, useBatches, useSave } from "@/lib/data";
 
 export const Route = createFileRoute("/")({
@@ -41,7 +42,8 @@ function Dashboard() {
   return (
     <div className="space-y-6">
       <PageHeader title="Verifikasi Produk Beras Lokal" desc="Menggabungkan pengetahuan lokal, analisis AI, dan pencatatan integritas data dengan blockchain." />
-      <Notice tone="warn">Data bertanda <SimBadge /> adalah contoh demonstrasi, bukan hasil penelitian lapangan. AI dan blockchain nyata belum terhubung pada tahap ini.</Notice>
+      <Notice tone="warn">Data bertanda <SimBadge /> adalah contoh demonstrasi, bukan hasil penelitian lapangan. AI terhubung melalui backend server; blockchain nyata belum terhubung pada tahap ini.</Notice>
+      <TanyaAI />
       <LegacyImport />
       <QueryState q={q}>
         {(b) => {
